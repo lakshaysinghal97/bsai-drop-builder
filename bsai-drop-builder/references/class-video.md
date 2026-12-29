@@ -27,12 +27,12 @@ Tools: `scripts/class_video/`. Style library: `references/reels-study.md` (30 sa
 ## 3. The look (don't redesign it)
 **Project videos: the full desktop screen, 1440×1024, address bar included.** Learners do the project on a computer, and a phone-shaped crop hid where to go ("why is that screen so squeezed?"). One thin strip below holds the mascot and the caption together. The camera starts on the whole screen and pushes in gently only when a click is small; an orange circle marks each click. A "Step 2 of 7" marker shows during the opening, in every part. Concept videos stay 4:5, 1080×1350.
 
-**About 30 seconds a video.** A longer level becomes two or three parts, each on its own screen (sat1a, sat1b), split where one job ends.
+**About 30 seconds a video.** A longer level becomes two or three videos, each on its own screen (sat1a, sat1b), split where one job ends.
 
 ## 4. Writing the narration
-- **The first seconds set the context, in every level's first video** (later parts show the step marker and the page heading says what is being done): what they are making, which step this is, why this step comes now. "Step four of your YouTube film. You have your characters and your script. Now let's bring them to life."
+- **The first seconds set the context, in every level's first video** (later videos show the step marker and the page heading says what is being done): what they are making, which step this is, why this step comes now. "Step four of your YouTube film. You have your characters and your script. Now let's bring them to life."
   Never open with the example ("You'll create this monkey"): it makes no sense to someone who just arrived. Show the finished result while saying it.
-- **The first time a site is used, show how to open it**: the address bar, with the link on the next screen of the drop.
+- **The first time a site is used, show how to open it**: the address bar, with the link on the next screen.
 - **A new screen gets introduced before it is used.** Show all of it, say what it is, point to the exact box they will use, and only then go to another app for the text. (The first Level 4 jumped from "New project" to copying the script, and the person asked "where do I paste it?")
 - **Show every move between apps**: the tab being clicked, the copy, the way back, the same box again.
 - One action per line, 6–14 words, words anyone knows. Name the button as it is written on screen.
@@ -82,7 +82,7 @@ python3 scripts/class_video/concept_video.py story.html 1 voice.wav out.mp4
 ```
 Colour one word at a time with `*word*`; the marks can't span two words.
 
-## 7b. Concept videos for weekday drops
+## 7b. Concept videos for weekdays
 The main way weekdays teach. One idea per video, usually 30 seconds or less, 4:5, same style as section 7. A longer concept becomes two or three videos.
 - **Which ideas**: something that is easier to see than to read, and that the class explained. Draft 17 had: what you can create, four ways to earn, reference pictures, hook and watch time, four camera shots, original work.
 - **Shape**: say the question or the idea, explain it, then show it on one everyday example, and end on one line to remember ("Goal first. Style second."). Never open on the example business: a video that did was "very complex".

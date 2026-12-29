@@ -15,8 +15,8 @@ The person will give a theme and some context (session notes, a transcript, a de
 3. **Tools** the learners will use (exact products and plan, e.g. ChatGPT Plus + Codex, Netlify), and anything they must set up or claim.
 4. **The learner**: who they are this cohort (working professionals, students, business owners), and their starting level with the tools.
 5. **The class recording**: which file is which class, and where it is (often Downloads; check it against the transcript yourself). The weekend's step videos come from it, so nobody needs to record anything. Say which steps the class doesn't show.
-6. **Links**: claim, community, mentor booking, anything else learners need.
-7. **The LMS**: is the five-checkpoint rule settled, and where will the videos be hosted? One line, only if nobody has answered yet (lms-rules.md).
+6. **Links**: claim, and any tool or site learners need. Don't ask for mentor or community links: drops don't use them.
+7. **The LMS**: has it started reading checkpoints (and do Next buttons count), and where will the videos be hosted? One line, only if nobody has answered yet (lms-rules.md).
 8. **Voice credits**: check the Higgsfield balance yourself. A week needs roughly 1.5 to 2 credits a concept video plus the step videos. Say early if it won't cover them.
 
 ## Ask when unclear (offer a default)
@@ -25,13 +25,13 @@ The person will give a theme and some context (session notes, a transcript, a de
 - The homework flavour: real client, own profession/business, or a client brief with things not yet taught (with solution video after an attempt).
 - Any reward or gift this week (like the ChatGPT Plus month).
 - Where the money or career angle should land (Monday hook doesn't have to lead with money).
-- Concepts the person thinks learners struggle with (these become weekday drops).
-- Anything from last week to avoid repeating, and next week's theme (for the Sunday teaser).
+- Concepts the person thinks learners struggle with (these become weekday parts).
+- Anything from last week to avoid repeating. Don't ask for next week's theme: Sunday has no teaser.
 
 ## Step 3: the curriculum breakdown (before any drop design)
-Design the week as a day-by-day breakdown and get it approved before planning drops:
+Design the week as a day-by-day breakdown and get it approved before planning the parts:
 
-| Day | The question it answers | Drops | Terms learned | Coverage items (1–8) |
+| Day | The question it answers | Parts | Terms learned | Coverage items (1–8) |
 |---|---|---|---|---|
 | each weekday | … | … | … | … |
 | Sat–Sun | The class project, level by level | | | |
@@ -40,14 +40,14 @@ Design the week as a day-by-day breakdown and get it approved before planning dr
 Use the 8 items from SKILL.md ("What weekdays must teach"). Which day covers what is open.
 
 **Checks before showing the plan. Fix it if any fails:**
-0. **Balance:** items 1 to 5 take one or two drops in the whole week; terms and ideas from the class take the rest. Two drops a day, at most three questions a day. For every drop, name the idea and where it is in the transcript, and strike any that a beginner would guess.
+0. **Balance:** items 1 to 5 take one or two parts in the whole week; terms and ideas from the class take the rest. Two parts a day, at most three questions a day. For every part, name the idea and where it is in the transcript, and strike any that a beginner would guess.
 1. **Coverage:** the 8 items are touched on some weekday, several of them in a single video.
 2. **Shuffle:** put the weekdays in a random order. If the week stops making sense, or the days follow production steps, redo it.
 3. **Side by side with the websites week:** does this week have its own version of "why would a business pay you?" and "frontend and backend"? If not, something is missing.
 
 Rules, from the reference week:
 - **Every day independent.** The table says where the weekend *uses* a concept, not that the weekend *needs the learner's earlier work*. Each day teaches on the example from scratch; the weekend hands over what it needs ready-made.
-- **Nothing useless.** Every drop covers one of the 8 items. A term or process step the project never touches is left out. The avenues, the why, clients, their own job and what people are making always stay, even though the build doesn't technically need them.
+- **Nothing useless.** Every part covers one of the 8 items. A term or process step the project never touches is left out. The avenues, the why, clients, their own job and what people are making always stay, even though the build doesn't technically need them.
 - **Direct and practical.** One concept per day, said in words the learner already half-knows; taught on the week's example, not in the abstract.
 - **Modelled the same way every day**: a mascot line that makes them curious → a short video or a real comparison → a few questions → one-line takeaway on the day summary.
 - Start from the 8 items. Then list the weekend levels, only to check that every term and step a learner will meet there has been taught.
@@ -55,7 +55,7 @@ Rules, from the reference week:
 The reference breakdown (Draft 131): Mon why a website fixes a business problem and what to charge (the goal; homework pitch) · Tue frontend vs backend (levels 2–3: login, database) · Wed problem → features → prompt (level 1 prompt) · Thu one prompt builds v1, test it (testing at every level) · Fri tools ready (all levels) · Sat–Sun six levels · Homework: find a real client.
 
 ## Step 4: confirm understanding before the drop plan
-Play back in 4–6 lines: the outcome, which day covers each of the 8 items, and the example or examples. Then write the plan drop by drop. One go-ahead gate before building.
+Play back in 4–6 lines: the outcome, which day covers each of the 8 items, and the example or examples. Then write the plan part by part. One go-ahead gate before building.
 
 ## Gaps during the build
-Agents that hit a gap don't invent: they put a visible placeholder ("(Community link goes here)", a dashed "video goes here" frame) and list it in their return. The producer collects them and asks the person in one message at the end, not drop by drop.
+Agents that hit a gap don't invent: they put a visible placeholder ("(Claim link goes here)", a dashed "video goes here" frame) and list it in their return. The producer collects them and asks the person in one message at the end, not one by one.

@@ -1,11 +1,15 @@
 """Run first, before planning: does this workspace have what the quality depends on?  python3 scripts/preflight.py
 It prints what is missing and how to add it. The connector checks at the end are for Claude to do with its own tools."""
-import shutil,subprocess,importlib.util as u
+import os,shutil,subprocess,pathlib,importlib.util as u
 bad=0
 def ok(name,good,fix):
     global bad;bad+=not good;print(('ok       ' if good else 'MISSING  ')+name+('' if good else '   -> '+fix))
 for b,f in(('node','install Node.js'),('prettier','npm i -g prettier'),('ffmpeg','install ffmpeg'),('ffprobe','install ffmpeg')): ok(b,shutil.which(b) is not None,f)
-r=subprocess.run(['node','-e',"require('jsdom')"],capture_output=True) if shutil.which('node') else None
+# jsdom may be in this folder or installed for the whole computer (npm root -g), which node only finds through NODE_PATH
+g=subprocess.run(['npm','root','-g'],capture_output=True,text=True).stdout.strip() if shutil.which('npm') else ''
+env={**os.environ,'NODE_PATH':os.pathsep.join(x for x in(os.environ.get('NODE_PATH',''),g) if x)}
+r=subprocess.run(['node','-e',"require('jsdom')"],capture_output=True,env=env) if shutil.which('node') else None
+if r and r.returncode==0 and subprocess.run(['node','-e',"require('jsdom')"],capture_output=True).returncode: print('         (jsdom is installed for the whole computer: run  export NODE_PATH=$(npm root -g)  before building)')
 ok('jsdom',bool(r) and r.returncode==0,'npm i jsdom (in the working folder)')
 for m,p in(('playwright','playwright'),('PIL','pillow'),('cv2','opencv-python-headless'),('numpy','numpy'),('soundfile','soundfile')): ok(m,u.find_spec(m) is not None,f'pip install {p} --break-system-packages')
 try:
@@ -13,7 +17,8 @@ try:
     with P() as p: p.chromium.launch().close()
     ok('Chromium',True,'')
 except Exception: ok('Chromium',False,'playwright install chromium')
-fonts=subprocess.run(['fc-list'],capture_output=True,text=True).stdout if shutil.which('fc-list') else ''
+# fc-list doesn't exist on a Mac: read the names in its font folders instead
+fonts=subprocess.run(['fc-list'],capture_output=True,text=True).stdout if shutil.which('fc-list') else '\n'.join(p.name for d in('~/Library/Fonts','/Library/Fonts','/System/Library/Fonts','~/.fonts') for p in pathlib.Path(d).expanduser().rglob('*') if p.suffix.lower() in('.otf','.ttf','.ttc'))
 ok('Inter font (all the videos use it)','Inter' in fonts,'npm i @fontsource/inter and copy its files to ~/.fonts, then fc-cache -f; without it the videos look different')
 ok('FreeSerif font (Hindi text in pictures)','FreeSerif' in fonts,'install fonts-freefont-otf')
 print(f'\n{bad} missing' if bad else '\nWorkspace ready')

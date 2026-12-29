@@ -42,6 +42,21 @@ Each one cost the person a round of feedback. Add new ones after every week (las
 
 Not a rule yet: the weekend had 7 levels and 18 videos, which may be a lot for a beginner. Look at how many finish Saturday before deciding.
 
+## Prompt Engineering week (Dec 29, 2026: Drafts 1 to 3)
+Here "drop" means the whole day.
+
+| What went wrong | Do this instead |
+|---|---|
+| There was no way back to the screen before. | Back on every screen except the day's first, always top left. The engine adds it. |
+| "Next drop" in the middle of a day: "it should be next, because we are within the same day, same drop". | A drop is the whole day. Between its parts the button says "Next". |
+| "Complete the drop" did nothing after one step back, on all seven days, and every test had passed. The test walked all the way back first, which hid it. | Test the smallest step too: one back from the last screen, forward, send. |
+| Next buttons lost their tick, and so their checkpoint, after Back and Next. | The first tick stays; Back and Next flip a second box (lms-rules.md, traps). |
+| Mentor, community and next-week lines went in as placeholders, and the person was asked for the links. All three were removed. | Leave them out, and don't ask. |
+| The five-checkpoint rule stayed "parked" until the end, then changed every page. | The engine spreads them evenly from the first draft. |
+| The person's prompts ran to 20 lines. The line breaks were lost and the page scrolled. | Long prompts keep their lines and scroll in their own box. |
+| The setup check called two fonts and jsdom missing on a Mac that had them, and the person was told so. | It now looks where a Mac keeps them. Check before passing on "missing". |
+| A new zip was made by hand with every file loose. | Always `scripts/lms_zip.py`. |
+
 ## Examples
 - **Use a situation the learner has been in themselves, from their side.** "Two tax consultants, equally good" failed because only a tax consultant can picture it. "You need a birthday cake for Saturday. Two bakers live near you. Who do you message?" worked: the learner chooses, then the idea gets its name.
 - Test: could a shopkeeper, a student and an office worker all answer it with no explanation?

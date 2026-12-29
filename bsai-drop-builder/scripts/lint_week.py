@@ -12,7 +12,7 @@ for f in files:
 for d in set(re.findall(r'Draft (\d+)',idx)):
     if d!=N: bad.append(f'index.html: says Draft {d}')
 DAYS='monday|tuesday|wednesday|thursday|friday|saturday|sunday'
-plain=lambda h:re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',re.sub(r'<(style|svg)\b.*?</\1>',' ',h,flags=re.S)))).strip()
+plain=lambda h:re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',re.sub(r'<(style|svg)\b.*?</\1\s*>',' ',h,flags=re.S)))).strip()
 asked=collections.defaultdict(list);opens=[]
 for f in sorted(D.glob('*.html')):
     if f.name=='index.html': continue
@@ -37,12 +37,13 @@ for f in sorted(D.glob('*.html')):
         if re.match('paste',plain(x),re.I): say(f'copy label "{plain(x)}" looks like a box to fill; say "Copy this prompt"')
     for x in re.findall(r'<label\b[^>]*class="btn[^"]*"[^>]*>(.*?)</label',s,re.S):
         if re.match('i.ve (clicked|pasted|copied|typed|opened)',plain(x),re.I): say(f'button "{plain(x)}": say "Done"')
+    for m in sorted({x.lower() for x in re.findall(r'mentor link|community link|book a 1:1|still stuck\?|next week.s theme',txt,re.I)}): say(f'"{m}" was removed from every week on Dec 29, 2026; take it out')
     if 'type="file"' in s: say('asks for an upload; the LMS has none (ask for a link instead)')
     if (m:=re.search(r"miss(ed)? (a |any |some )?(day|class|drop|it)\b|catch(es)? (you )?up|fallen behind|didn.t (watch|attend)",txt,re.I)): say(f'hints that the learner missed something: "{m.group(0)}"')
-    # a day file holds several drops: split it at each mascot screen and pair the pieces with the titles in the header
+    # a day file holds several parts or levels: split it at each mascot screen and pair the pieces with the titles in the header
     heads=[plain(x) for x in re.findall(r'<span\s+class="part part-\d+"\s*>(.*?)</span',s.split('<h1')[1].split('</h1>')[0],re.S)] or [title]
     cuts=[k for k,x in enumerate(st) if re.search(r'^[^>]*class="[^"]*\bhero\b',x)] if len(heads)>1 else [0]
-    if len(heads)>1 and len(cuts)!=len([h for h in heads if h!='What did you learn today?']): say(f'{len(cuts)} drops open with the mascot but the header names {len(heads)-1}; every drop must open with a hero screen')
+    if len(heads)>1 and len(cuts)!=len([h for h in heads if h!='What did you learn today?']): say(f'{len(cuts)} parts open with the mascot but the header names {len(heads)-1}; every part and level must open with a hero screen')
     for title,a,b in zip(heads,cuts,cuts[1:]+[len(st)]):
         g=st[a:b];vids=[k for k,x in enumerate(g) if ('<video' in x and '<details' not in x) or 'class="soon"' in x or ('<video' in x and '<h2' in x and 'class="prompt' not in x)]
         if title=='Put your week together': say('opener title sounds as if the whole week was needed; name the goal instead')

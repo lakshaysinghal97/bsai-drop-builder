@@ -2,7 +2,7 @@
 Usage: python3 scripts/scorecard.py <week folder> <draft no> [--ban "word,word"] [--out review]
 Writes <out>/scorecard.html (send it with the draft), <out>/packet.txt (for the reviewer), <out>/strips/*.png,
 <out>/compare_<video>.jpg (approved look on top, this week's video below), and prints the summary for the reply.
-Slow part (playing every drop at three sizes) is saved as it goes: if it is cut off, run the same command again.
+Slow part (playing every day at three sizes) is saved as it goes: if it is cut off, run the same command again.
 
 Judged rules come from <out>/review.json, written by the REVIEWER, never by whoever built the drops:
   {"build":"<build id from packet.txt>","items":{"V1":{"result":"pass","evidence":"sat1.mp4 opens: 'Step one of your film...'"}}}
@@ -27,8 +27,9 @@ def run(c,**k): return subprocess.run(c,capture_output=True,text=True,**k)
 # ---- 1. scripts
 G='Checked by script'
 p=run([sys.executable,str(S/'lms_check.py'),str(D)]);t=p.stdout.strip()
-add(G,'S1','LMS rules: no JavaScript, clean HTML, one "Complete the drop" button','pass' if 'rules 1, 2 and 4 pass' in t else ('fail' if t else 'not checked'),'' if 'rules 1, 2 and 4 pass' in t else (t or p.stderr)[:300])
-add(G,'S1b','LMS rule 3: exactly five checkpoints','pass' if 'Rule 3 passes' in t else 'not checked','' if 'Rule 3 passes' in t else 'Parked by you on Dec 28, 2026, until the tech team settles it')
+add(G,'S1','LMS rules: no JavaScript, clean HTML, one "Complete the drop" button','pass' if 'rules 1, 2 and 4 pass' in t else ('fail' if t else 'not checked'),'' if 'rules 1, 2 and 4 pass' in t else (t or p.stderr)[:300]);t3=[x for x in t.splitlines() if ': checkpoint' in x];on=re.search(r'\d+ of \d+ checkpoints',t)
+add(G,'S1b','Five checkpoints a day, in order, each with an answer to collect','pass' if 'five checkpoints a day, in order' in t else ('fail' if t else 'not checked'),'' if 'five checkpoints a day, in order' in t else '; '.join(t3)[:300])
+add(G,'S1c','LMS rule 3: checkpoints only where the learner gives an answer','your choice' if on and not on.group(0).startswith('0 ') else 'pass' if on else 'not checked',(on.group(0)+' before the last button sit on Next buttons. You chose the even spread on Dec 29, 2026, knowing the tech team\'s rule does not allow it.') if on and not on.group(0).startswith('0 ') else '')
 p=run([sys.executable,str(S/'lint_week.py'),str(D),N]+(['--ban',ban] if ban else []));L=[x for x in p.stdout.splitlines() if x.strip()];ran='lint clean' in L or bool([x for x in L if not x.startswith('placeholder')])
 miss=[x for x in L if x.startswith('placeholder')];L=[x for x in L if x!='lint clean' and x not in miss];used=set()
 for i,r,pat,need in [
@@ -58,7 +59,7 @@ for w,h in SZ:
         if q.returncode: print('play_week:',q.stderr[-300:],file=sys.stderr)
         C.write_text(json.dumps(cache))
 pl={(w,x):cache.get(f'{w}:{x}:{hsh[x+".html"]}') for w,h in SZ for x in pages};gaps=sorted({x for (w,x),v in pl.items() if v is None})
-for i,r,pat in(('S12','Fits one screen, no scrolling (small phone, phone, laptop)',r'scroll \d'),('S12b','Buttons and answers are big enough to tap (48px)',r'small button'),('S12c','Pressing Enter never sends an unfinished drop',r'too early'),('S13','No cut-off text or buttons off the screen',r'cut text|button off'),('S14','Every drop has a way out',r'NO WAY OUT'),('S15','No screen over 50 words (aim is 40)',r'(\d+) words:')):
+for i,r,pat in(('S12','Fits one screen, no scrolling (small phone, phone, laptop)',r'scroll \d'),('S12b','Buttons and answers are big enough to tap (48px)',r'small button'),('S12c','Pressing Enter never sends an unfinished drop',r'too early'),('S13','No cut-off text or buttons off the screen',r'cut text|button off'),('S14','Every day has a way out',r'NO WAY OUT'),('S15','No screen over 50 words (aim is 40)',r'(\d+) words:')):
     h=sorted({x+(' ('+re.search(pat,v).group(1)+' words)' if i=='S15' else '') for (w,x),v in pl.items() if v and re.search(pat,v)})
     add(G,i,r,'fail' if h else 'not checked' if gaps else 'pass',', '.join(h) or ('Not played: '+', '.join(gaps) if gaps else f'{len(pages)} pages played to the end with JavaScript off: 3 sizes by tap, and by keyboard'))
 h=sorted({x for (w,x),v in pl.items() if v and v!='OK' and not re.search(r'scroll \d|small button|too early|cut text|button off|NO WAY OUT|\d+ words:',v)})
@@ -92,8 +93,16 @@ ln={v:float(run(['ffprobe','-v','error','-show_entries','format=duration','-of',
 add(G,'S20','Videos about 30 seconds (fails over 40)',('fail' if lg else 'pass') if vid else 'not checked','; '.join(lg) or f'longest {max(ln.values(),default=0):.0f}s, {sum(d>31 for d in ln.values())} of {len(ln)} over 31s')
 add(G,'S19','No blank or loading page in the step videos',('fail' if bb else 'pass') if cl else 'not checked','; '.join(bb))
 
+# Back and the checkpoints, by tap at phone size and by keyboard at laptop size
+for i,r,c in(('S12d','Back works on every screen, and "Complete the drop" still sends after it',[['back_test.py',str(D),'412','760'],['back_test.py',str(D),'1200','900','--key']]),('S12e','Checkpoints stay ticked after Back, are evenly spread, and the weekend shortcuts work',[['checkpoint_test.py',str(D),'412','760','--jumps'],['checkpoint_test.py',str(D),'412','760','--wrong']])):
+    k=f'{i}:{BUILD}'
+    if k not in cache:
+        q=[subprocess.Popen([sys.executable,str(S/x[0])]+x[1:],stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True) for x in c];o=[x.communicate() for x in q]
+        cache[k]=[l for a,_ in o for l in a.splitlines() if not l.endswith('OK')] if all(a.strip() for a,_ in o) and not any(x.returncode for x in q) else None
+        C.write_text(json.dumps(cache))
+    add(G,i,r,'not checked' if cache[k] is None else 'fail' if cache[k] else 'pass','; '.join(cache[k] or [])[:400])
 # ---- 2. judged, with evidence
-J=[('Videos','V1','Every level opens with what they are making, which step it is and why; later parts show the step','the first spoken line of each level, and the step marker on its later parts'),
+J=[('Videos','V1','Every level opens with what they are making, which step it is and why; later videos show the step','the first spoken line of each level, and the step marker on its later videos'),
 ('Videos','V2','A new screen is explained before it is used','a video and time where a new screen first appears, for each level'),
 ('Videos','V3','Looks like the approved videos: big screen, one strip with mascot and caption, circles on the right button','what you saw in each compare_*.jpg'),
 ('Videos','V4','What is said matches the script and the picture','hear.py run on which files, and what differed'),
@@ -105,10 +114,10 @@ J=[('Videos','V1','Every level opens with what they are making, which step it is
 ('Drops','D2','Titles name the skill, not the example','any title or line that names the example'),
 ('Drops','D3','Each day makes sense on its own','which days you read alone'),
 ('Drops','D4','A complete beginner understands every word','the hardest word found and where it is explained'),
-('Drops','D5','Terms are coloured cards, choices have colour, pictures show real things','drops where you looked'),
+('Drops','D5','Terms are coloured cards, choices have colour, pictures show real things','days where you looked'),
 ('Drops','D6','Copied unchanged, each prompt is a complete example','which prompts you read'),
-('Drops','D7','Weekdays cover all 8 things (doors it opens, why, clients, their job, what people make, terms, process, what AI does)','one drop for each of the 8'),
-('Drops','D8','No in-page animation acts out an idea','drops where you looked'),
+('Drops','D7','Weekdays cover all 8 things (doors it opens, why, clients, their job, what people make, terms, process, what AI does)','one part for each of the 8'),
+('Drops','D8','No in-page animation acts out an idea','days where you looked'),
 ('Drops','D9','Nothing redundant: every weekday screen teaches something a beginner would not already guess, and it comes from the class','the weakest screen, and where its idea is in the class'),
 ('Drops','D10','Weekday concept videos have a real voice, not only words on screen','which videos you listened to'),
 ('Process','W1','You were asked about the week before anything was planned','quote of your answer'),
@@ -116,7 +125,7 @@ J=[('Videos','V1','Every level opens with what they are making, which step it is
 ('Process','W3','You saw one step video before the rest were made','quote of your reply'),
 ('Needs you','P1','The voice sounds right','your words'),
 ('Needs you','P2','The prompts were run once in the real tools','who ran them and what happened'),
-('Needs you','P3','Links are real (mentor, community, claim)','the links')]
+('Needs you','P3','Links are real (claim, tools)','the links')]
 rv=O/'review.json';rj=json.loads(rv.read_text()) if rv.exists() else {};old=bool(rj) and rj.get('build')!=BUILD
 for g,i,r,ev in J:
     x=rj.get('items',{}).get(i,{});res=x.get('result');e=str(x.get('evidence','')).strip();why=e
@@ -128,20 +137,20 @@ for g,i,r,ev in J:
 
 (O/'packet.txt').write_text(f'''Build id: {BUILD}   (put this in review.json as "build")
 Week folder: {D}
-Look at: strips/*.png (each drop, screen by screen), compare_*.jpg (approved look above, this week below)
+Look at: strips/*.png (each day, screen by screen), compare_*.jpg (approved look above, this week below)
 Videos: {", ".join(note) or "none"}
 Weekend videos are used in: {", ".join(f"{v} -> {uses[v]}" for v in cl) or "none"}
 
 For each rule give "pass" or "fail" and the evidence named. If you did not look, leave it out: "not checked" is an honest answer.
 '''+'\n'.join(f'{i}  {r}\n      evidence: {ev}' for g,i,r,ev in J)+'\n')
 cnt=lambda k:[x for x in rows if x[3]==k]
-bad,no,ok=cnt('fail'),cnt('not checked'),cnt('pass')
-col={'pass':('#e3f6e8','#136b2e','Passed'),'fail':('#fde4e1','#a3190b','Failed'),'not checked':('#fff1d1','#7a4b00','Not checked')}
+bad,no,ok,own=cnt('fail'),cnt('not checked'),cnt('pass'),cnt('your choice')
+col={'pass':('#e3f6e8','#136b2e','Passed'),'fail':('#fde4e1','#a3190b','Failed'),'not checked':('#fff1d1','#7a4b00','Not checked'),'your choice':('#e4deff','#3b2a86','Your choice')}
 def tb(g): return f'<h2>{html.escape(g)}</h2><table>'+''.join(f'<tr><td class="s"><b style="background:{col[s][0]};color:{col[s][1]}">{col[s][2]}</b></td><td>{html.escape(r)}'+(f'<small>{html.escape(d)}</small>' if d else '')+'</td></tr>' for G_,i,r,s,d in rows if G_==g)+'</table>'
 (O/'scorecard.html').write_text(f'''<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Checklist, Draft {html.escape(N)}</title><style>
 body{{font:16px/1.45 system-ui,sans-serif;color:#1c1b2b;background:#fff;max-width:760px;margin:0 auto;padding:24px 16px}}h1{{font-size:24px;margin:0 0 4px}}h2{{font-size:17px;margin:28px 0 6px}}table{{width:100%;border-collapse:collapse}}td{{border-top:1px solid #e6e5ee;padding:9px 6px;vertical-align:top;overflow-wrap:anywhere}}.s{{width:112px}}b{{font-size:13px;padding:3px 8px;border-radius:6px;white-space:nowrap;font-weight:600}}small{{display:block;color:#5b5a6e;font-size:14px;margin-top:2px}}</style>
-<h1>Checklist for Draft {html.escape(N)}</h1><div>{len(ok)} passed, {len(bad)} failed, {len(no)} not checked. {datetime.date.today():%d %b %Y}</div>'''+''.join(tb(g) for g in dict.fromkeys(x[0] for x in rows))+'</html>')
-print(f'Draft {N}, build {BUILD}: {len(ok)} passed, {len(bad)} failed, {len(no)} not checked')
-for k,l in((bad,'FAILED'),(no,'NOT CHECKED')):
+<h1>Checklist for Draft {html.escape(N)}</h1><div>{len(ok)} passed, {len(bad)} failed, {len(no)} not checked{f', {len(own)} your choice' if own else ''}. {datetime.date.today():%d %b %Y}</div>'''+''.join(tb(g) for g in dict.fromkeys(x[0] for x in rows))+'</html>')
+print(f'Draft {N}, build {BUILD}: {len(ok)} passed, {len(bad)} failed, {len(no)} not checked{f", {len(own)} your choice" if own else ""}')
+for k,l in((bad,'FAILED'),(no,'NOT CHECKED'),(own,'YOUR CHOICE')):
     for x in k: print(f'{l:12}{x[1]:4}{x[2]}'+(f'  [{x[4][:200]}]' if x[4] else ''))
 sys.exit(bool(bad))

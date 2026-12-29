@@ -1,12 +1,15 @@
-"""Checks built drops against the LMS team's rules. Usage: python3 lms_check.py <folder>   Rule 3 (five checkpoints) is reported, not enforced."""
-import sys,re,pathlib,html.parser,collections
-bad=[];n=0;cp=collections.Counter()
+"""Checks built drops against the LMS team's rules. Usage: python3 lms_check.py <folder>   Rule 3 (five checkpoints): fails if a day hasn't exactly five, in order, each with a name and a value. It then says how many sit on Next buttons, which the
+LMS team's written rule doesn't allow: the person chose that on Dec 29, 2026 (lms-rules.md, section 3). Never call that part passed."""
+import sys,re,pathlib,html.parser
+bad=[];n=0;three=[];nxt=0
 for f in sorted(pathlib.Path(sys.argv[1]).glob('*.html')):
     if f.stem=='index':continue
     n+=1;s=f.read_text();say=lambda t:bad.append(f'{f.name}: {t}');tags=[]
     class P(html.parser.HTMLParser):
         def handle_starttag(self,t,a):tags.append((t,dict(a),self.getpos()))
         handle_startendtag=handle_starttag
+        def handle_endtag(self,t):
+            if t=='fieldset':tags.append(('/fieldset',{},self.getpos()))
     P().feed(s);T=[t for t,_,_ in tags]
     for t in('script','iframe','object','embed','base','link'):
         if t in T:say(f'<{t}> is not allowed')
@@ -18,8 +21,22 @@ for f in sorted(pathlib.Path(sys.argv[1]).glob('*.html')):
         if 'src' in a and re.match(r'(https?:)?//',a['src']) and t!='video':say('external '+t)
         if t=='input' and a.get('type') in('radio','text') and not a.get('name'):say('answer without a name')
         if t=='input' and a.get('type')=='radio' and not a.get('value'):say('answer without a value')
-        if 'data-checkpoint' in a:cp[f.stem]+=1
         if [k for k in a if k.startswith('data-') and k!='data-checkpoint']:say('extra data attribute')
+    # rule 3: 1 to 5 in order; on a question (the fieldset around its answers) or on a named button; 1 on the first screen
+    C=[(t,a,k) for k,(t,a,_) in enumerate(tags) if 'data-checkpoint' in a];no=lambda t:three.append(f'{f.name}: {t}')
+    if [a['data-checkpoint'] for _,a,_ in C]!=list('12345'):no('checkpoints are '+(', '.join(a['data-checkpoint'] for _,a,_ in C) or 'missing')+', not 1 to 5 in order')
+    for t,a,k in C:
+        if t=='fieldset':
+            I=[]
+            for u,b,_ in tags[k+1:]:
+                if u=='/fieldset':break
+                if u=='input':I.append(b)
+            if not I or any(not b.get('name') or not b.get('value') for b in I):no(f'checkpoint {a["data-checkpoint"]}: an answer has no name or value')
+        elif t=='input':
+            nxt+=1
+            if not a.get('name') or not a.get('value'):no(f'checkpoint {a["data-checkpoint"]} has no name or value')
+        elif t!='button':no(f'checkpoint {a["data-checkpoint"]} is on <{t}>')
+    if C and [t for t,_,_ in tags[:C[0][2]]].count('section')!=1:no('checkpoint 1 is not on the first screen')
     if T.count('style')!=1:say('needs one <style>')
     if re.search(r'@import|url\(',s):say('@import or url()')
     if not s.startswith('<!doctype html>') and not s.startswith('<!DOCTYPE html>'):say('doctype')
@@ -36,4 +53,4 @@ for f in sorted(pathlib.Path(sys.argv[1]).glob('*.html')):
     if h[0]!=1 or any(y-x>1 for x,y in zip(h,h[1:])) or max(h)>3:say(f'heading order {h}')
     ids=[a['id'] for _,a,_ in tags if 'id' in a]
     if len(ids)!=len(set(ids)):say('duplicate id')
-print('\n'.join(bad) or f'{n} drops: rules 1, 2 and 4 pass');print('Rule 3 passes' if set(cp.values())=={5} else 'Rule 3 (five checkpoints) is parked, not done: checkpoints per drop '+str(dict(collections.Counter(cp.values()))));sys.exit(bool(bad))
+print('\n'.join(bad) or f'{n} drops: rules 1, 2 and 4 pass');print('\n'.join(three) or 'five checkpoints a day, in order');print(f'{nxt} of {4*n} checkpoints before "Complete the drop" sit on Next buttons: against the LMS team\'s written rule, by choice');sys.exit(bool(bad or three))
