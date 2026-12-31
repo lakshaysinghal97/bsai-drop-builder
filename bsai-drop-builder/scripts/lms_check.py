@@ -1,6 +1,7 @@
 """Checks built drops against the LMS team's rules. Usage: python3 lms_check.py <folder>   Rule 3 (five checkpoints): fails if a day hasn't exactly five, in order, each with a name and a value. It then says how many sit on Next buttons, which the
 LMS team's written rule doesn't allow: the person chose that on Dec 29, 2026 (lms-rules.md, section 3). Never call that part passed."""
 import sys,re,pathlib,html.parser
+BUNNY='https://vz-aaf3ef7a-e4a.b-cdn.net/'  # the only outside address a drop may use, and only for videos and their covers (lms-rules.md, section 2)
 bad=[];n=0;three=[];nxt=0
 for f in sorted(pathlib.Path(sys.argv[1]).glob('*.html')):
     if f.stem=='index':continue
@@ -18,7 +19,8 @@ for f in sorted(pathlib.Path(sys.argv[1]).glob('*.html')):
         if t=='meta' and 'http-equiv' in a:say('meta http-equiv')
         if 'style' in a:say('inline style on '+t)
         if any('javascript:' in str(v).lower() for v in a.values()):say('javascript: link')
-        if 'src' in a and re.match(r'(https?:)?//',a['src']) and t!='video':say('external '+t)
+        for k in('src','poster'):
+            if re.match(r'(https?:)?//',a.get(k) or '') and not(t in('video','source') and a[k].startswith(BUNNY)):say(f'external {t} {k}')
         if t=='input' and a.get('type') in('radio','text') and not a.get('name'):say('answer without a name')
         if t=='input' and a.get('type')=='radio' and not a.get('value'):say('answer without a value')
         if [k for k in a if k.startswith('data-') and k!='data-checkpoint']:say('extra data attribute')

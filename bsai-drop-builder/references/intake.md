@@ -16,7 +16,7 @@ The person will give a theme and some context (session notes, a transcript, a de
 4. **The learner**: who they are this cohort (working professionals, students, business owners), and their starting level with the tools.
 5. **The class recording**: which file is which class, and where it is (often Downloads; check it against the transcript yourself). The weekend's step videos come from it, so nobody needs to record anything. Say which steps the class doesn't show.
 6. **Links**: claim, and any tool or site learners need. Don't ask for mentor or community links: drops don't use them.
-7. **The LMS**: has it started reading checkpoints (and do Next buttons count), and where will the videos be hosted? One line, only if nobody has answered yet (lms-rules.md).
+7. **The LMS**: has it started reading checkpoints, and do Next buttons count? One line, only if nobody has answered yet (lms-rules.md). Don't ask where the videos will be hosted: they go on Bunny after approval (final-drops.md).
 8. **Voice credits**: check the Higgsfield balance yourself. A week needs roughly 1.5 to 2 credits a concept video plus the step videos. Say early if it won't cover them.
 
 ## Ask when unclear (offer a default)

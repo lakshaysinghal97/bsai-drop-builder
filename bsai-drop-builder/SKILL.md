@@ -1,11 +1,18 @@
 ---
 name: "bsai-drop-builder"
-description: "Build a full week of Be10x app drops from a theme (\"This week's theme is X\") and the class recording: ask about the week, design the curriculum, then a team of agents writes, builds, tests and reviews short one-screen drops with the mascot guide as plain HTML that passes the LMS rules (no JavaScript), turns the class video into clean step-by-step demo videos and concept videos, and builds the weekend project from them, in the approved format (Social Media Draft 18)."
+description: "Build a full week of Be10x app drops from a theme (\"This week's theme is X\") and the class recording: ask about the week, design the curriculum, then a team of agents writes, builds, tests and reviews short one-screen drops with the mascot guide as plain HTML that passes the LMS rules (no JavaScript), turns the class video into clean step-by-step demo videos and concept videos, and builds the weekend project from them, in the approved format (Social Media Draft 18). Also use it to put Bunny videos into finished drops, when someone says \"add the videos to the drops\", \"update the drops with the video links\", \"embed the Bunny videos\", \"make the final drops\", \"I've uploaded the videos\" or \"upload the videos\" about a week of drops."
 ---
 
 # Be10x drop builder
 
 Use this whenever someone says "this week's theme is …", asks for drops for a Be10x session, or asks to add, fix or rebuild a drop. The current model is **"BSAI Social Media Content Drops — Draft 18"** (Dec 28, 2026), rebuilt from `engine/week/content.example.js`: **one drop a day, one HTML file each**, a weekday drop in two short parts, concepts taught by short videos, at most three questions a day, and the class project at the weekend. **Its weekend (approved as Draft 13) is the standard for every weekend, except that project videos now show the full desktop screen.** Five pages of the older websites week (Draft 131) are in `assets/reference-build/` for their teaching ideas only: they use JavaScript, which the LMS doesn't accept.
+
+**Final drops: putting the Bunny videos in.** If the request is only about this, skip the planning and reading below and follow `references/final-drops.md`.
+- **Start straight away** on "add the videos to the drops", "update the drops with the video links", "embed the Bunny videos", "make the final drops" or "I've uploaded the videos", or the same request in other words.
+- **"Upload the videos": check first.** You can't upload to Bunny. If the videos aren't there yet, say: "Please upload them to a Bunny collection named `AIIA Drops - <session name>`, keep the file names as they are, and tell me when it's done." If they are already there, carry on.
+- **"Approved" or "this is final", said about a full week's draft: offer, don't start.** Ask: "Shall I make the final drops with the Bunny videos?" Approval of a plan, a sample or one day doesn't count.
+- **"Add a video" or "change the video" is not this step.** It means making or editing a video in a draft.
+- **If it isn't clear, ask one question.** "I've uploaded the videos" can also mean the class recording. If the draft hasn't been approved yet, check that it's the final one.
 
 **Words, used the same way everywhere here:** a **drop** is one whole day: one file, ending in "Complete the drop". A week has seven. A weekday drop has two **parts**. A weekend drop has **levels** (plus the opener on Saturday and the homework on Sunday). When a long project video is split, the pieces are "video 1 of 2", never "parts". Older notes, dated lessons and file names (`mon1`, `weekend_drops.jpg`) may still say "drop" for a part.
 
@@ -32,6 +39,7 @@ Read before you start:
 - `references/reels-study.md`: the person's saved reels and what each does well.
 - `references/keep-going.md`: optional lessons. **Off: only when the person asks.**
 - `references/build-and-test.md`: compressing videos, publishing, handing over.
+- `references/final-drops.md`: after approval only: the Bunny videos and download links go into copies of the drops.
 - `references/explainer-video.md`: full-height explainers and timing versions only. Concept videos follow class-video.md.
 
 ## Why drops exist, and how success is measured
@@ -113,7 +121,8 @@ The websites week (week-arc-example.md) is another grouping. Copy neither: the c
 9. **Create** a new artifact `BSAI <Class> Drops — Draft N` (never overwrite), with index.html, the seven day files and every mp4. For the tech team, make `Drops for LMS.zip` with `python3 scripts/lms_zip.py week "Drops for LMS.zip"`: the seven day files at the top, the videos in `videos/<day>/`, no index.html. Say that the folder must be uploaded as it is.
    Before creating it, answer the four questions at the end of quality-bar.md for every part and level, and fix what is weak.
 10. **Reply short, with the checklist**: send `review/scorecard.html` and name every rule that failed or wasn't checked. **A draft without its checklist isn't finished.** Also: what's in the draft, what changed, open placeholders, and what wasn't tested in the real tools.
-11. **After approval**: offer to save what was learned (last section of lessons.md).
+11. **After the full draft is approved**: offer to make the final drops with the Bunny videos (`references/final-drops.md`). Never do this after an ordinary draft: its videos may still change.
+12. **Then** offer to save what was learned (last section of lessons.md).
 
 ## Non-negotiables (full list in copy-and-design-rules.md)
 
@@ -160,4 +169,4 @@ The websites week (week-arc-example.md) is another grouping. Copy neither: the c
 
 ## Things that always need the person
 
-Real links (claim, tools), the class recording and transcript, one click on Save when narration is downloaded, a listen to the finished voice, a run-through of the prompts in the real tools, enough Higgsfield credits for the voice, where the LMS will host the videos, and whether the LMS has started reading checkpoints. Mark each placeholder visibly in the drop.
+Real links (claim, tools), the class recording and transcript, one click on Save when narration is downloaded, a listen to the finished voice, a run-through of the prompts in the real tools, enough Higgsfield credits for the voice, the approved videos uploaded to Bunny, and whether the LMS has started reading checkpoints. Mark each placeholder visibly in the drop.
