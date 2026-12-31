@@ -39,7 +39,7 @@ Read before you start:
 - `references/reels-study.md`: the person's saved reels and what each does well.
 - `references/keep-going.md`: optional lessons. **Off: only when the person asks.**
 - `references/build-and-test.md`: compressing videos, publishing, handing over.
-- `references/final-drops.md`: after approval only: the Bunny videos and download links go into copies of the drops.
+- `references/final-drops.md`: after approval only: the Bunny videos go into copies of the drops.
 - `references/explainer-video.md`: full-height explainers and timing versions only. Concept videos follow class-video.md.
 
 ## Why drops exist, and how success is measured
