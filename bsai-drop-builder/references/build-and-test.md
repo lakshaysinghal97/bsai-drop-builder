@@ -12,3 +12,5 @@ A new artifact each time, titled `BSAI <Class> Drops — Draft N`, never overwri
 
 ## Handing over to the LMS
 Follow lms-rules.md. Send `Drops for LMS.zip`: the seven day files on top and the videos in `videos/<day>/`, without index.html. `scripts/lms_zip.py` makes it. The folder must be uploaded as it is, or the videos won't play. Only after `lms_check.py` passes and the videos have their voice.
+
+**After the draft is approved**, final-drops.md makes a second set with the videos playing from Bunny, in a separate `Final Drops` folder. The draft and this zip keep their local videos and are never changed for it.

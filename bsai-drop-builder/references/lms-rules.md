@@ -10,12 +10,12 @@ A drop that breaks these can't be uploaded, however good it is. The week engine 
 
 ## 2. Clean, self-contained HTML
 - One file, all CSS in one `<style>` in the head, classes only. No inline `style=""`.
-- Nothing from outside: no CDN, web fonts, `<link>`, `@import`, `url()` or remote pictures. System fonts, inline SVG, CSS gradients.
+- Nothing from outside, except the Bunny videos in the final drops (below): no CDN, web fonts, `<link>`, `@import`, `url()` or remote pictures. System fonts, inline SVG, CSS gradients.
 - `<!DOCTYPE html>`, `lang="en"`, `<title>`, `<header>`, `<main>`, `<section>`, headings h1 to h3 in order.
 - Contrast at least 4.5:1, tap targets at least 48px, no sideways scrolling, right at 375px and 1280px wide.
 - Motion is subtle and off under `prefers-reduced-motion: reduce`.
 - Tidy: consistent indentation, no unused CSS, no dead markup.
-- Videos are files beside the page. Where they will be hosted is **undecided**: ask. `VIDEO_BASE=https://...` when building points every video at the final address.
+- **Videos:** in a draft and in the LMS zip they are files beside the page. In the final drops they play from Bunny, with the `<video>` code the tech team approved: no iframe, no Bunny embed code (final-drops.md). `lms_check.py` accepts that one Bunny address, for videos and their covers only.
 
 ## 3. Exactly five checkpoints
 The tech team wants exactly five elements with `data-checkpoint` "1" to "5", in the order the learner meets them. 1 to 4 may only sit on something that collects an answer (the `<fieldset>` around a radio or checkbox group, a `<select>`, an `<input>` or a `<textarea>`), 1 must be visible on opening, and 5 is the submit button. Each needs a `name` and a real value.
@@ -52,4 +52,6 @@ The tech team wants exactly five elements with `data-checkpoint` "1" to "5", in 
 - A Next button that unticks when the learner goes Back loses its checkpoint, and blocks "Complete the drop". So each Next is two boxes in one place: the first is ticked once and stays ticked, Back and Next flip the second. Keep it that way.
 
 ## Handing over
+Two sets, never mixed: the zip below, always with local videos, and after approval the `Final Drops` folder with the Bunny links (final-drops.md).
+
 Make the zip with `scripts/lms_zip.py`: the seven day files on top, the videos in `videos/<day>/`, without `index.html`. Tell the team to keep the folder as it is. Say which videos still have no voice or are missing, that rule 3 is broken by choice (how many checkpoints sit on Next buttons), and what wasn't tried on a real phone (copying a prompt by press-and-hold above all).
