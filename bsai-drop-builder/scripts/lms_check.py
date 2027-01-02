@@ -21,6 +21,11 @@ for f in sorted(pathlib.Path(sys.argv[1]).glob('*.html')):
         if any('javascript:' in str(v).lower() for v in a.values()):say('javascript: link')
         for k in('src','poster'):
             if re.match(r'(https?:)?//',a.get(k) or '') and not(t in('video','source') and a[k].startswith(BUNNY)):say(f'external {t} {k}')
+        if t=='a':  # links and files (lms-rules.md, section 5)
+            h=a.get('href') or ''
+            if re.match(r'(https?:)?//(drive|docs)\.google\.com/',h) and re.search(r'[?&]export=download|/export\?',h):say(f'direct download link, use the view page: {h}')
+            if h.startswith('data:'):say('a file packed inside the page: the LMS removes it')
+            if re.match(r'(https?:)?//',h) and a.get('target')!='_blank':say(f'link does not open in a new tab: {h}')
         if t=='input' and a.get('type') in('radio','text') and not a.get('name'):say('answer without a name')
         if t=='input' and a.get('type')=='radio' and not a.get('value'):say('answer without a value')
         if [k for k in a if k.startswith('data-') and k!='data-checkpoint']:say('extra data attribute')

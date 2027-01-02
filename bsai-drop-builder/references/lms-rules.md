@@ -33,6 +33,14 @@ The tech team wants exactly five elements with `data-checkpoint` "1" to "5", in 
 - **This replaces "Next drop →", "See what you learned today →", "Back to your roadmap →" and "Done for today ✓"** as the way out of the file. Inside the file, "Next", "Next level" and "See what you learned today" are `<label>` steps between parts. The LMS decides which day opens next.
 - Steps inside a drop use `<label>` buttons ("Continue", "Next"), never a second `<button>`.
 
+## 5. Links and files
+`lms_check.py` fails a drop that breaks one of these. All three were found in the LMS or in finished drops.
+- **Every link to another site opens in a new tab** (`target="_blank"`). Without it, the button may do nothing in the LMS. Seven buttons in three finished weeks had this.
+- **Never a direct download link** (Google Drive's `uc?export=download`). The LMS opened a tab with the right address but nothing downloaded until the learner refreshed it. Open the file's view page instead (final-drops.md, File buttons).
+- **Never pack a file inside the page** (a `data:` link). The LMS removes the link, so the button shows but can't be clicked.
+
+In a draft, a practice file is a file beside the page, like the videos. Drive links go only into the final drops.
+
 ## What this means for design
 | No longer possible in a drop | Do this |
 |---|---|
