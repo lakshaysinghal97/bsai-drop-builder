@@ -28,5 +28,5 @@ Now check these with your own tools, and tell the person in one short message ab
 2. Grady is in list_voices, with the voice_id from class-video.md, section 5.
 3. The Claude desktop app is linked and the folder with the class recording is connected.
 4. You can start agents and create artifacts.
-5. The class recording AND its transcript are there. Without the transcript the week comes out generic: ask for it.
+5. The class recording is there. Without a transcript the week comes out generic: ask whether they have one or you should make it from the recording (intake.md, step 1).
 6. Which Claude model is in use. Draft 17 was made with Claude Opus 5.6. A smaller model gives weaker planning and drawings: say so once.''')
