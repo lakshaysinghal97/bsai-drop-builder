@@ -3,7 +3,12 @@
 ## Step 1: open by asking about the week
 When the person names a theme, the first reply is a short, open question before anything else, e.g.:
 > Tell me about this week: what's the session about, what should learners walk away able to build or do, and anything you already have in mind (session notes, a deck, a transcript, tools, videos, links). Share whatever you have; I'll ask about the rest.
-Ask for the **class recording and its transcript** by name. The transcript made the biggest difference to content quality, and the weekend videos are cut from the recording (class-video.md). When it arrives, read all of it and tell the person what you learned from it and what it changes, before planning.
+Ask for the **class recording** by name; the weekend videos are cut from it (class-video.md). Then ask once, at the start:
+> Do you have a transcript, or should I make one from the recording? Please also share any other files from the trainer, such as slides, prompts, practice files or code.
+
+If there are none, carry on with the recording, and don't ask again. To make the transcript, take the sound out of the recording, cut it into pieces of a few minutes, transcribe them, and write one line per minute with its time (`scripts/class_video/hear.py` prints what it hears in a file). Keep it with the week's files.
+
+The transcript made the biggest difference to content quality. Read all of it and tell the person what you learned from it and what it changes, before planning.
 Don't propose a plan yet.
 
 ## Step 2: read it, then ask the gaps
@@ -24,7 +29,7 @@ The person will give a theme and some context (session notes, a transcript, a de
 - The weekend project: don't ask what it should be when you have the class. Find what the trainer built and confirm it, with the levels.
 - The homework flavour: real client, own profession/business, or a client brief with things not yet taught (with solution video after an attempt).
 - Any reward or gift this week (like the ChatGPT Plus month).
-- Where the money or career angle should land (Monday hook doesn't have to lead with money).
+- Whether this week covers clients and selling (optional). Put your suggestion in the plan and let the person decide. Monday's hook doesn't have to lead with money.
 - Concepts the person thinks learners struggle with (these become weekday parts).
 - Anything from last week to avoid repeating. Don't ask for next week's theme: Sunday has no teaser.
 
@@ -37,17 +42,19 @@ Design the week as a day-by-day breakdown and get it approved before planning th
 | Sat–Sun | The class project, level by level | | | |
 | Homework | The skill in real life | | | |
 
+Say under the table whether the week covers clients and selling. Add the title and time list: one title and one time a day, for the person only (copy-and-design-rules.md, Titles).
+
 Use the 8 items from SKILL.md ("What weekdays must teach"). Which day covers what is open.
 
 **Checks before showing the plan. Fix it if any fails:**
 0. **Balance:** items 1 to 5 take one or two parts in the whole week; terms and ideas from the class take the rest. Two parts a day, at most three questions a day. For every part, name the idea and where it is in the transcript, and strike any that a beginner would guess.
-1. **Coverage:** the 8 items are touched on some weekday, several of them in a single video.
+1. **Coverage:** the 8 items are touched on some weekday, several of them in a single video. Item 3 (clients and selling) counts only if the plan includes it.
 2. **Shuffle:** put the weekdays in a random order. If the week stops making sense, or the days follow production steps, redo it.
-3. **Side by side with the websites week:** does this week have its own version of "why would a business pay you?" and "frontend and backend"? If not, something is missing.
+3. **Side by side with the websites week:** does this week have its own version of "frontend and backend", and of "why would a business pay you?" if it covers clients? If not, something is missing.
 
 Rules, from the reference week:
 - **Every day independent.** The table says where the weekend *uses* a concept, not that the weekend *needs the learner's earlier work*. Each day teaches on the example from scratch; the weekend hands over what it needs ready-made.
-- **Nothing useless.** Every part covers one of the 8 items. A term or process step the project never touches is left out. The avenues, the why, clients, their own job and what people are making always stay, even though the build doesn't technically need them.
+- **Nothing useless.** Every part covers one of the 8 items. A term or process step the project never touches is left out. The avenues, the why, their own job and what people are making always stay, even though the build doesn't technically need them.
 - **Direct and practical.** One concept per day, said in words the learner already half-knows; taught on the week's example, not in the abstract.
 - **Modelled the same way every day**: a mascot line that makes them curious → a short video or a real comparison → a few questions → one-line takeaway on the day summary.
 - Start from the 8 items. Then list the weekend levels, only to check that every term and step a learner will meet there has been taught.

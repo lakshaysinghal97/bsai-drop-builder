@@ -9,7 +9,9 @@ npm i jsdom; npm i -g prettier; pip install playwright pillow --break-system-pac
 mkdir -p week                                                 # put the mp4s in week/ BEFORE building; a missing one shows a dashed frame
 node engine/week/build.js engine/week/content.js week 1 "<Class name>" "BSAI <Class> Drops"
 ```
-At the end of the content file, `DAYS` lists the parts (or levels) of each day, in order. It drives the tabs, the bar and "1 of 2". `weekend_map` holds the levels.
+At the end of the content file, `DAYS` lists the parts (or levels) of each day, in order. It drives the tabs, the bar and "1 of 2"; at the weekend the bar counts the levels.
+
+**The weekend's roadmap.** One project over two days: `weekend_dots` is Saturday's opener and `weekend_map` holds all the levels. A project for each day: leave both out, give each day its own opener (`sat0`, `sun0`, listed first in `DAYS`) and its own roadmap, `W.sat_map` and `W.sun_map`, in the same form as `weekend_map`. Put the map's screen last in that day's opener: `W.sat0={title:…,screens:[hero, video, W.sat_map.screens[0]]}`. Each day's levels count from 1.
 
 **What comes out:** `monday.html` to `sunday.html`, plus index.html for us. The engine joins the parts, words the buttons between them, moves the bar and the title, keeps answer names unique, and adds "Pick up where you left off" at the weekend. Every part and level must open with a `hero` screen: the checks use it to tell them apart. Saturday and Sunday pages use a wide layout on computers, so project videos are large. `PER_DROP=1` in front of the build command makes one file per part instead, only if the tech team asks for that (those files are too short for five checkpoints).
 
@@ -25,17 +27,33 @@ At the end of the content file, `DAYS` lists the parts (or levels) of each day, 
 | Type | Use it to | Notes |
 |---|---|---|
 | hero | open a part or level | mascot line (up to 3 short lines) + reply |
-| **video** | explain an idea, or show how it's done | `ar:1` = 4:5, for concept videos, the first choice for any concept; `wide:1` = full desktop screen, for every project video. A picture in `posters/<name>.jpg` becomes its cover |
-| still | teach one idea | heading, one or two lines, one real visual |
+| **video** | explain an idea, or show how it's done | `ar:1` = 4:5, for concept videos, the first choice for any concept; `wide:1` = full desktop screen, for every project video. `p` is a line under the video, `top` a line above it. A picture in `posters/<name>.jpg` becomes its cover |
+| still | teach one idea, or give written steps | heading, one or two lines, one real visual; `back:1` adds "Watch the video again" (after a video) |
 | frames | walk through 2 to 4 examples | one picture and one line each |
 | flip, story | show terms or hints as coloured cards | sparingly: a set of cards repeating what a video just said was cut |
-| **quiz** | check understanding | 2 or 3 cards; `look:'stack'` or `'side'` for picture options; answers first, then the missed ones with a reason, then only those again |
-| pick | one question with an answer for each option | used for "What do you see?" checks at the weekend |
+| **quiz** | check understanding | 2 or 3 cards; `look:'stack'` or `'side'` for picture options; 2 to 4 options, every wrong one is caught; answers first, then the missed ones with a reason, then only those again. Layout: below |
+| myth | myth or fact cards | `cards:[{e:'🧠',t:'The claim',fact:1,why:'…'}]`; leave `fact` out for a myth. They see why at once, then "Next". Each card counts as a question |
+| pick | one question with an answer for each option | used for "What do you see?" checks at the weekend; `p` is a line of context under the question |
 | choose, spot, order | a choice where all are right, find it in a picture, put in order | each counts as a question |
 | build | fill a prompt from choices | weekdays only, never in a weekend level |
 | **copy** | hand over a prompt | `where` is its label ("Copy this prompt"); `parts:[{where,text}]` for two or three short things to copy; `[[words]]` show in blue; `back:1` adds "Watch the video again" |
 | brief, input, celebrate, locked, map | weekend and homework | `input` takes a link |
 | learned | the day summary | `idea`, 3 short `points`, `when` and `hook` for tomorrow (leave both out on Sunday) |
+
+**Question layout** (the person's own: question, context, white box, options). On a quiz card:
+```
+{q:'How do you fix this?',                                          // big and bold, on top
+ pre:'You ask an AI assistant to email your friend.',               // context, normal text
+ ask:['It says:','I can’t send emails.'],                           // white box: the first part normal, the second bold
+ post:'…',                                                          // optional line under the box, such as a scale
+ lab:'Pick what to do:',                                            // the line just above the options
+ opts:['Ask again','Connect it to your email','Write more'],r:1,s:'The assistant and the email',why:'…'}
+```
+No white box needed? Leave `ask` out. A card with only `t` still shows the older layout.
+
+**Numbered steps.** `p` can be a list: `p:['Open the form …','Paste your address …']`. Use it only when the steps would become a paragraph; up to about one and a half lines stays one sentence. A link in the list (`<a class="go" …>`) becomes a button under the steps.
+
+**Practice files** go in `week/practice-files/<day>/`, linked as `<a class="go" href="practice-files/sunday/form.html" download>Download the form ↓</a>`.
 
 ## Checks (all must pass)
 ```
@@ -50,7 +68,8 @@ python3 scripts/checkpoint_test.py week 412 760 --jumps   # checkpoints after Ba
 
 ## The zip for the tech team
 ```
-python3 scripts/lms_zip.py week "Drops for LMS.zip"    # day files on top, videos in videos/<day>/, checks that every video is found
+python3 scripts/lms_zip.py week "Drops for LMS.zip"    # day files on top, videos/<day>/, practice-files/<day>/; stops if a file is missing
+python3 scripts/local_drops.py week "<drops/week name>/local-drops"   # the person's folder (build-and-test.md, Folders)
 ```
 
 After adding a screen type to `build.js`, add it to the table here, teach `play_week.py` to play it, and check one page at 360 and 1200 wide, Back included.

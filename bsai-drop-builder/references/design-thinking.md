@@ -11,7 +11,7 @@ A day teaches its concept on the week's example from scratch: it introduces the 
 
 ## 1. Start from the 8 coverage items; work backwards only for the terms and steps
 - The week ends with the learner having **made a real thing** (the weekend project) and being able to **use it for money or work** (the homework). Every weekday part exists because it covers one of the 8 items.
-- Work backwards from the project to choose *which terms and process steps* to teach (items 6–8). Never use it to cut the avenues, the why, clients, their own job or what people are making (items 1–5): the build doesn't technically need them, but they are why a learner builds at all.
+- Work backwards from the project to choose *which terms and process steps* to teach (items 6–8). Never use it to cut the avenues, the why, their own job or what people are making (items 1, 2, 4 and 5; item 3, clients and selling, is optional and agreed in the plan): the build doesn't technically need them, but they are why a learner builds at all.
 - **What went wrong once:** for the content creation week, working backwards from "make a video" produced topic → script → character → video → publish across Monday to Friday. Every drop was tidy and passed QA, but the week was a production line: nobody learned what content could open up for them, and joining on Thursday meant landing on step 4.
 - Reference map: website that catches orders (project) needs one clear prompt (taught Wed) and an idea of frontend vs backend (taught Tue), and is worth doing because businesses pay for it (Mon). Yet Saturday hands over the finished prompt itself, and Wednesday builds its own prompt from scratch: neither needs the other.
 
@@ -45,7 +45,7 @@ This is one grouping that worked for one theme. For a new theme, start from the 
 | set something up | follow-along video inside the weekend level, rewatch first, then human help | weekend.md |
 | build | video → one ready prompt → check your result, with fixes | weekend.md |
 | a concept that is pure explanation | a voiced explainer video, or `frames` of real visuals with one line each | class-video.md |
-**First choice for any concept since Draft 17: a video of about 30 seconds, then a few questions** (class-video.md, section 7b).
+**First choice for any concept since Draft 17: a short video (length: class-video.md, section 3), then a few questions on the same idea** (class-video.md, section 7b).
 Never: a silent animation acting the concept out, a wall of text, a decorative picture, a game with nothing to learn.
 
 ## 5. The example business

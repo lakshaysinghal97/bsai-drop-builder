@@ -2,17 +2,17 @@
 
 The last step, only after the person approves the full draft. They upload the videos to Bunny. You find each video's link, put it in the right place in **copies** of the drops, and hand over seven HTML files that work on their own.
 
-**Done means:** every video in every drop plays from Bunny, every file button opens its Google Drive page, the files are in a `Final Drops` folder and in the chat, and the table in step 7 is in the reply.
+**Done means:** every video in every drop plays from Bunny, every file button opens its Google Drive page, the files are in the week's `final-drops` folder and in the chat, and the table in step 7 is in the reply.
 
 ## Rules for every run
-1. **Never change the draft or the LMS zip.** They always keep their local videos and files. Bunny and Drive links go only into copies, in a separate `Final Drops` folder beside the draft.
+1. **Never change the draft or the LMS zip.** They always keep their local videos and files. Bunny and Drive links go only into copies, in the separate `drops/<week>/final-drops` folder, beside `local-drops`.
 2. **Only read in Bunny.** Don't upload, rename, move or delete anything there, or change a setting.
 3. **If you don't know, ask.** Which collection, which draft, which video: never guess, and never reuse a link from another week. Put your questions in one message, and carry on with the days that don't depend on the answer.
 4. **Raise a problem when you find it**: what is wrong, which day or video, what you suggest. Don't fix it silently.
 5. **Change nothing but the video tags, the file buttons and the text around those buttons.** The engine has already placed the five checkpoints: don't move, add or remove any, even on Next buttons (lms-rules.md, section 3).
 
 ## Step 1: Take the approved draft
-Use the seven day files of the approved draft: its `week/` folder, its unpacked LMS zip, or files the person gives you. If two drafts could be meant, ask. Copy them into a working folder, `in/`, then run:
+Use the seven day files of the approved draft: the week's `local-drops` folder, its unpacked LMS zip, or files the person gives you. If two drafts could be meant, ask. Copy them into a working folder, `in/`, then run:
 
 `python3 -I scripts/final_drops.py list in`
 
@@ -68,14 +68,14 @@ Save them as `links.json`:
 Files go in the same list, by the name step 1 printed, with the Drive link the person sent. If two days have different files with the same name, write the day first: `"saturday/orders.xlsx"`.
 
 ## Step 5: Put them in
-`python3 -I scripts/final_drops.py embed in "Final Drops" links.json`
+`python3 -I scripts/final_drops.py embed in "final-drops" links.json`
 
 It stops and writes nothing if a link is missing, repeated, or belongs to no drop. Use `--reuse` only if the person confirms that one Bunny video or Drive file is meant for two file names. It writes the video code the tech team approved: a plain `<video>` with four MP4 sizes and `playlist.m3u8`, no iframe and no script. The size, label and **the drop's own cover picture** stay; Bunny's automatic picture is used only where a drop has none.
 
 Then rewrite the text on every screen it lists under a file button (File buttons, above).
 
 ## Step 6: Check
-- `python3 scripts/lms_check.py "Final Drops"`: must pass as the draft did. It accepts the Bunny address for videos and covers, and no other. It fails a direct Drive download link, a file packed inside the page, and a link that doesn't open in a new tab.
+- `python3 scripts/lms_check.py final-drops`: must pass as the draft did. It accepts the Bunny address for videos and covers, and no other. It fails a direct Drive download link, a file packed inside the page, and a link that doesn't open in a new tab.
 - In step 5's output, every day says `rest unchanged: True` and `left behind: none`.
 - **File buttons:** open each link signed out. It must show the right file, by name. Look at each changed screen at phone and laptop size: it must still fit without scrolling.
 - Don't run `scorecard.py` here: it reads local video files, and the draft has already been through it.
@@ -84,7 +84,7 @@ Then rewrite the text on every screen it lists under a file button (File buttons
 - Never report something as working if you couldn't test it. Write "Not tested", and ask the person to open one page and press play.
 
 ## Step 7: Hand over
-Save the seven files, with their names unchanged, in `Final Drops` beside the draft, and send them in the chat.
+Save the seven files, with their names unchanged, in `final-drops` beside `local-drops`, with nothing else in that folder, and send them in the chat.
 
 **Every reply that hands over final drops has this table**, one row per day in day order, including any day that couldn't be finished:
 

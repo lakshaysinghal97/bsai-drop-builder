@@ -39,7 +39,7 @@ The tech team wants exactly five elements with `data-checkpoint` "1" to "5", in 
 - **Never a direct download link** (Google Drive's `uc?export=download`). The LMS opened a tab with the right address but nothing downloaded until the learner refreshed it. Open the file's view page instead (final-drops.md, File buttons).
 - **Never pack a file inside the page** (a `data:` link). The LMS removes the link, so the button shows but can't be clicked.
 
-In a draft, a practice file is a file beside the page, like the videos. Drive links go only into the final drops.
+In a draft and in the LMS zip, a practice file is a file in `practice-files/<day>/`, and `lms_zip.py` stops if one is missing. Drive links go only into the final drops.
 
 ## What this means for design
 | No longer possible in a drop | Do this |
@@ -60,6 +60,6 @@ In a draft, a practice file is a file beside the page, like the videos. Drive li
 - A Next button that unticks when the learner goes Back loses its checkpoint, and blocks "Complete the drop". So each Next is two boxes in one place: the first is ticked once and stays ticked, Back and Next flip the second. Keep it that way.
 
 ## Handing over
-Two sets, never mixed: the zip below, always with local videos, and after approval the `Final Drops` folder with the Bunny links (final-drops.md).
+Two sets, never mixed: the zip below, always with local videos, and after approval the `final-drops` folder with the Bunny links (final-drops.md).
 
-Make the zip with `scripts/lms_zip.py`: the seven day files on top, the videos in `videos/<day>/`, without `index.html`. Tell the team to keep the folder as it is. Say which videos still have no voice or are missing, that rule 3 is broken by choice (how many checkpoints sit on Next buttons), and what wasn't tried on a real phone (copying a prompt by press-and-hold above all).
+Make the zip with `scripts/lms_zip.py`: the seven day files on top, the videos in `videos/<day>/`, the practice files in `practice-files/<day>/`, without `index.html`. Tell the team to keep the folder as it is. Say which videos still have no voice or are missing, that rule 3 is broken by choice (how many checkpoints sit on Next buttons), and what wasn't tried on a real phone (copying a prompt by press-and-hold above all).
