@@ -88,6 +88,7 @@ Here "drop" means the whole day.
 | "Cartoon" had to be re-recorded because the goal word was settled after the voice. | Agree the goal words before generating any audio. |
 | "How do you know the skill was followed?" had no answer. | Every draft comes with its checklist: passed, failed, not checked (scorecard.md). |
 | A page was still loading behind a click circle. One still per line didn't show it. | Three or four stills per line; heed the script's blank-page warning. |
+| Direct download links opened an empty tab in the LMS and worked only after a refresh. | Open the file's view page instead (final-drops.md, File buttons). |
 
 **The pattern behind most of these:** we put things between the learner and making something. When unsure, remove the step.
 

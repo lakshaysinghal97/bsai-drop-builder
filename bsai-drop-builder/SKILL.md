@@ -169,4 +169,4 @@ The websites week (week-arc-example.md) is another grouping. Copy neither: the c
 
 ## Things that always need the person
 
-Real links (claim, tools), the class recording and transcript, one click on Save when narration is downloaded, a listen to the finished voice, a run-through of the prompts in the real tools, enough Higgsfield credits for the voice, the approved videos uploaded to Bunny, and whether the LMS has started reading checkpoints. Mark each placeholder visibly in the drop.
+Real links (claim, tools), the class recording and transcript, one click on Save when narration is downloaded, a listen to the finished voice, a run-through of the prompts in the real tools, enough Higgsfield credits for the voice, the approved videos uploaded to Bunny, Google Drive links for any practice files, and whether the LMS has started reading checkpoints. Mark each placeholder visibly in the drop.
